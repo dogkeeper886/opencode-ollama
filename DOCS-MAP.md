@@ -1,0 +1,32 @@
+- path: README.md
+  - purpose: explain why opencode-ollama exists, how to install/configure it, and how to probe after OpenCode upgrades
+  - stale when: never; describes the product
+  - drifts when these change:
+    - Makefile
+    - opencode-ollama.sh
+    - lib/ollama.sh
+    - lib/opencode.sh
+    - config.example.conf
+    - load.conf
+    - scripts/merge-conf.sh
+    - scripts/probe-opencode.sh
+- path: config.example.conf
+  - purpose: template make config copies to ~/.config/opencode-ollama/config
+  - stale when: opencode-ollama.sh stops reading a config file
+  - drifts when these change:
+    - Makefile
+    - opencode-ollama.sh
+- path: load.conf
+  - purpose: choose which OpenCode built-in skills, agents, tools, and runtime features each session loads
+  - stale when: lib/opencode.sh stops reading it
+  - drifts when these change:
+    - lib/opencode.sh
+    - scripts/probe-opencode.sh
+- path: .agents/skills/sync-opencode/SKILL.md
+  - purpose: guide agents through updating load.conf and lib/opencode.sh after an OpenCode upgrade
+  - stale when: opencode-ollama drops load.conf or probe-opencode.sh
+  - drifts when these change:
+    - Makefile
+    - lib/opencode.sh
+    - load.conf
+    - scripts/probe-opencode.sh
