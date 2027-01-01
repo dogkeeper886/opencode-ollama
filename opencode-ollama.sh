@@ -53,6 +53,7 @@ die() {
 usage() {
   cat <<'EOF'
 Usage: opencode-ollama [options] [model] [opencode args...]
+       opencode-ollama gui [--host 127.0.0.1] [--port 4097] [--no-open]
 
 Options:
   --context-length N   Context window in tokens (e.g. 64k, 65536)
@@ -71,6 +72,14 @@ EOF
 }
 
 # Read config strictly as key=value; never source it.
+# Launch local Web GUI front door without requiring an existing config file
+# (supports first-time setup from scratch).
+if [ "${1:-}" = gui ]; then
+  shift
+  command -v python3 >/dev/null || die "python3 not found (needed for opencode-ollama gui)"
+  exec python3 "$SCRIPT_DIR/web/server.py" "$@"
+fi
+
 read_config() {
   [ -f "$CONFIG" ] || return 0
   local n=0 line key value
@@ -186,6 +195,14 @@ require_tools() {
     command -v "$tool" >/dev/null || die "$tool not found"
   done
 }
+
+# Launch local Web GUI front door without requiring an existing config file
+# (supports first-time setup from scratch).
+if [ "${1:-}" = gui ]; then
+  shift
+  command -v python3 >/dev/null || die "python3 not found (needed for opencode-ollama gui)"
+  exec python3 "$SCRIPT_DIR/web/server.py" "$@"
+fi
 
 read_config
 read_environment

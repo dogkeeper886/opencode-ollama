@@ -27,11 +27,27 @@ Edit `~/.config/opencode-ollama/config` if needed, then run:
 
 ```bash
 opencode-ollama                                  # model and context length from config
+opencode-ollama gui                              # launch browser front door (works with no config yet)
 opencode-ollama gemma4:26b                       # switch model for one session
 opencode-ollama --context-length 32k gemma4:26b  # override context length
 opencode-ollama run "explain this repo"          # pass OpenCode subcommands directly
 opencode-ollama --print-config                   # inspect generated env + JSON
 ```
+
+## Launcher Web GUI
+
+Run `opencode-ollama gui` (or `make gui`) to open the local front door at
+`http://127.0.0.1:4097`:
+
+- **First-time launch (no config):** guides you through Ollama URL → tools-capable
+  model query (`/api/tags` + `/api/show`) → `64k`–`256k` context length (capped to
+  the model's trained max) → Save & Launch.
+- **Returning launch (saved config):** opens directly to a 1-click launch card with
+  quick model/context switchers, a slide-over Detail Drawer for editing `load.conf`
+  skills/tools/agents/features and URL, and a Diagnostics view for generated JSON,
+  `make probe` drift checks, and server logs.
+- Flow and visual design docs: [docs/web-gui-flow.md](docs/web-gui-flow.md) and
+  [docs/web-gui-style.md](docs/web-gui-style.md).
 
 ## Settings
 

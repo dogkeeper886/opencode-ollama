@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 540" width="1040" height="540">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #64748b; }
+      .card-hdr { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .sec-lbl { font-size: 11px; font-weight: 700; fill: #475569; }
+      .field-txt { font-size: 12px; fill: #0f172a; }
+      .muted { font-size: 11px; fill: #64748b; }
+      .chip { font-size: 10px; font-weight: 600; }
+      .btn-txt { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .arrow-lbl { font-size: 11px; font-weight: 600; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1040" height="540" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="28" y="36" class="title">Pattern 1 Layout: First-Time Card, Returning Card &amp; Detail Drawer</text>
+  <text x="28" y="55" class="subtitle">Same visual frame adapts from guided 3-step setup to a 1-click daily launch card with an on-demand drawer</text>
+
+  <!-- ==================== PANEL 1: FIRST-TIME ==================== -->
+  <text x="28" y="84" class="sec-lbl" fill="#2563eb">STATE A · FIRST-TIME (NO CONFIG)</text>
+  <rect x="28" y="94" width="304" height="416" rx="12" fill="#ffffff" stroke="#94a3b8" stroke-width="1.6"/>
+  <!-- Top bar -->
+  <rect x="28" y="94" width="304" height="40" rx="12" fill="#f8fafc"/>
+  <line x1="28" y1="134" x2="332" y2="134" stroke="#e2e8f0"/>
+  <text x="44" y="119" class="card-hdr">opencode-ollama</text>
+  <rect x="236" y="103" width="82" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="277" y="118" text-anchor="middle" class="chip" fill="#475569">Diagnostics</text>
+
+  <!-- Step 1 -->
+  <text x="44" y="156" class="sec-lbl">1. OLLAMA SERVER</text>
+  <rect x="44" y="164" width="196" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="54" y="183" class="field-txt">http://localhost:11434</text>
+  <rect x="246" y="164" width="70" height="30" rx="6" fill="#2563eb"/>
+  <text x="281" y="183" text-anchor="middle" class="btn-txt">Query</text>
+  <circle cx="51" cy="208" r="4" fill="#16a34a"/>
+  <text x="61" y="212" class="muted" fill="#15803d">Connected · ollama37 2.4.1</text>
+
+  <!-- Step 2 -->
+  <text x="44" y="240" class="sec-lbl">2. MODEL (7 TOOLS-CAPABLE)</text>
+  <rect x="44" y="248" width="272" height="32" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="54" y="268" class="field-txt">qwen4:35b-a3b-q4_K_M</text>
+  <text x="302" y="268" text-anchor="middle" class="muted">▼</text>
+  <text x="44" y="296" class="muted">thinking · vision  (+3 without tools)</text>
+
+  <!-- Step 3 -->
+  <text x="44" y="324" class="sec-lbl">3. CONTEXT LENGTH (MAX 256K)</text>
+  <rect x="44" y="332" width="50" height="28" rx="6" fill="#2563eb"/>
+  <text x="69" y="350" text-anchor="middle" class="btn-txt">64k</text>
+  <rect x="100" y="332" width="54" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="127" y="350" text-anchor="middle" class="field-txt">128k</text>
+  <rect x="160" y="332" width="54" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="187" y="350" text-anchor="middle" class="field-txt">192k</text>
+  <rect x="220" y="332" width="54" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="247" y="350" text-anchor="middle" class="field-txt">256k</text>
+  <rect x="280" y="332" width="36" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="298" y="350" text-anchor="middle" class="muted">...</text>
+
+  <!-- Folded Profile Pill (First-Time) -->
+  <rect x="44" y="380" width="272" height="38" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="56" y="403" class="field-txt">Profile: Lean local · 8 tools · 0 cloud</text>
+  <text x="302" y="403" text-anchor="middle" class="card-hdr" fill="#b45309">›</text>
+
+  <!-- Primary CTA -->
+  <rect x="136" y="454" width="180" height="38" rx="8" fill="#2563eb"/>
+  <text x="226" y="477" text-anchor="middle" class="btn-txt">Save &amp; Launch OpenCode</text>
+
+  <!-- Transition Arrow A -> B -->
+  <path d="M 332 300 L 386 300" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="359" y="286" text-anchor="middle" class="arrow-lbl">saves</text>
+  <text x="359" y="317" text-anchor="middle" class="muted">config</text>
+
+  <!-- ==================== PANEL 2: RETURNING ==================== -->
+  <text x="392" y="84" class="sec-lbl" fill="#0f766e">STATE B · RETURNING (1-CLICK LAUNCH)</text>
+  <rect x="392" y="94" width="316" height="416" rx="12" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <!-- Top bar with folded URL chip (widened cleanly) -->
+  <rect x="392" y="94" width="316" height="40" rx="12" fill="#f0fdf4"/>
+  <line x1="392" y1="134" x2="708" y2="134" stroke="#bbf7d0"/>
+  <text x="404" y="119" class="card-hdr">opencode-ollama</text>
+  <rect x="520" y="103" width="114" height="22" rx="11" fill="#dcfce7" stroke="#86efac"/>
+  <circle cx="532" cy="114" r="3.5" fill="#16a34a"/>
+  <text x="583" y="118" text-anchor="middle" class="chip" fill="#166534">localhost:11434</text>
+  <rect x="640" y="103" width="56" height="22" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="668" y="118" text-anchor="middle" class="chip" fill="#475569">Diag</text>
+
+  <!-- Model quick switch -->
+  <text x="408" y="160" class="sec-lbl">MODEL</text>
+  <rect x="408" y="168" width="246" height="34" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="418" y="189" class="field-txt">qwen4:35b-a3b-q4_K_M</text>
+  <text x="640" y="189" text-anchor="middle" class="muted">▼</text>
+  <rect x="660" y="168" width="32" height="34" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="676" y="189" text-anchor="middle" class="card-hdr" fill="#475569">i</text>
+  <rect x="408" y="210" width="58" height="18" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="437" y="223" text-anchor="middle" class="chip" fill="#1d4ed8">thinking</text>
+  <rect x="472" y="210" width="48" height="18" rx="9" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="496" y="223" text-anchor="middle" class="chip" fill="#1d4ed8">vision</text>
+
+  <!-- Context quick switch -->
+  <text x="408" y="254" class="sec-lbl">CONTEXT LENGTH</text>
+  <rect x="614" y="241" width="78" height="18" rx="9" fill="#dcfce7"/>
+  <text x="653" y="254" text-anchor="middle" class="chip" fill="#166534">copy ready</text>
+  <rect x="408" y="264" width="52" height="28" rx="6" fill="#0f766e"/>
+  <text x="434" y="282" text-anchor="middle" class="btn-txt">64k</text>
+  <rect x="466" y="264" width="54" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="493" y="282" text-anchor="middle" class="field-txt">128k</text>
+  <rect x="526" y="264" width="54" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="553" y="282" text-anchor="middle" class="field-txt">192k</text>
+  <rect x="586" y="264" width="54" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="613" y="282" text-anchor="middle" class="field-txt">256k</text>
+  <rect x="646" y="264" width="46" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="669" y="282" text-anchor="middle" class="muted">Cust</text>
+
+  <!-- Folded Profile Pill -->
+  <rect x="408" y="328" width="284" height="38" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="420" y="351" class="field-txt">Profile: Lean local · 8 tools · 0 cloud</text>
+  <text x="678" y="351" text-anchor="middle" class="card-hdr" fill="#b45309">›</text>
+  <text x="408" y="386" class="muted">Projects are opened &amp; switched inside OpenCode Web UI</text>
+
+  <!-- Primary CTA -->
+  <rect x="518" y="454" width="174" height="38" rx="8" fill="#0f766e"/>
+  <text x="605" y="477" text-anchor="middle" class="btn-txt">Launch OpenCode</text>
+
+  <!-- Open / Save Arrows B <-> C -->
+  <path d="M 708 347 L 758 347" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="733" y="338" text-anchor="middle" class="arrow-lbl">open</text>
+  <path d="M 762 374 L 714 374" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  <text x="737" y="389" text-anchor="middle" class="muted">save</text>
+
+  <!-- ==================== PANEL 3: DETAIL DRAWER ==================== -->
+  <text x="764" y="84" class="sec-lbl" fill="#b45309">ON-DEMAND DETAIL DRAWER</text>
+  <rect x="764" y="94" width="248" height="416" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <rect x="764" y="94" width="248" height="40" rx="12" fill="#fef3c7"/>
+  <line x1="764" y1="134" x2="1012" y2="134" stroke="#fde68a"/>
+  <text x="780" y="119" class="card-hdr">Session Profile (load.conf)</text>
+  <text x="994" y="119" text-anchor="middle" class="card-hdr" fill="#92400e">×</text>
+
+  <text x="780" y="158" class="sec-lbl">AGENTS (KV-CACHE SAFE)</text>
+  <text x="780" y="178" class="field-txt">title (turn-1 call)</text>
+  <rect x="954" y="165" width="40" height="18" rx="9" fill="#e2e8f0"/>
+  <text x="974" y="178" text-anchor="middle" class="chip" fill="#475569">OFF</text>
+  <text x="780" y="200" class="field-txt">general / explore</text>
+  <rect x="954" y="187" width="40" height="18" rx="9" fill="#e2e8f0"/>
+  <text x="974" y="200" text-anchor="middle" class="chip" fill="#475569">OFF</text>
+
+  <text x="780" y="232" class="sec-lbl">BUILT-IN TOOLS</text>
+  <text x="780" y="252" class="field-txt">bash, read, edit, write...</text>
+  <rect x="954" y="239" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="974" y="252" text-anchor="middle" class="chip" fill="#ffffff">ON</text>
+  <text x="780" y="274" class="field-txt">websearch / webfetch</text>
+  <rect x="954" y="261" width="40" height="18" rx="9" fill="#e2e8f0"/>
+  <text x="974" y="274" text-anchor="middle" class="chip" fill="#475569">OFF</text>
+  <text x="780" y="296" class="field-txt">task / todowrite</text>
+  <rect x="954" y="283" width="40" height="18" rx="9" fill="#e2e8f0"/>
+  <text x="974" y="296" text-anchor="middle" class="chip" fill="#475569">OFF</text>
+
+  <text x="780" y="328" class="sec-lbl">LOCAL-ONLY FEATURES</text>
+  <text x="780" y="348" class="field-txt">external-skills / claude</text>
+  <rect x="954" y="335" width="40" height="18" rx="9" fill="#e2e8f0"/>
+  <text x="974" y="348" text-anchor="middle" class="chip" fill="#475569">OFF</text>
+  <text x="780" y="370" class="field-txt">models-fetch / plugins</text>
+  <rect x="954" y="357" width="40" height="18" rx="9" fill="#e2e8f0"/>
+  <text x="974" y="370" text-anchor="middle" class="chip" fill="#475569">OFF</text>
+  <text x="780" y="392" class="field-txt">project-config</text>
+  <rect x="954" y="379" width="40" height="18" rx="9" fill="#16a34a"/>
+  <text x="974" y="392" text-anchor="middle" class="chip" fill="#ffffff">ON</text>
+
+  <line x1="780" y1="418" x2="994" y2="418" stroke="#fde68a"/>
+  <text x="780" y="438" class="muted">Same drawer also hosts:</text>
+  <text x="780" y="454" class="muted">• Edit Ollama URL (from header chip)</text>
+  <text x="780" y="470" class="muted">• Raw /api/show info (from [i] icon)</text>
+  <text x="780" y="486" class="muted">• output_tokens override</text>
+</svg>

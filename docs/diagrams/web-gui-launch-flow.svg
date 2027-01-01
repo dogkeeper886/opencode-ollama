@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 780" width="980" height="780">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/>
+    </marker>
+    <style>
+      text { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #64748b; }
+      .box-title { font-size: 13px; font-weight: 700; fill: #0f172a; }
+      .box-sub { font-size: 11px; fill: #475569; }
+      .label { font-size: 11px; font-weight: 600; fill: #334155; }
+      .label-err { font-size: 11px; font-weight: 600; fill: #b91c1c; }
+      .label-ok { font-size: 11px; font-weight: 600; fill: #0f766e; }
+      .lane-title { font-size: 11px; font-weight: 700; fill: #475569; letter-spacing: 0.4px; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="980" height="780" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="title">End-to-End Launch Flow: First-Time vs. Returning</text>
+  <text x="32" y="55" class="subtitle">Launcher checks ~/.config/opencode-ollama/config and adapts between guided setup and 1-click launch</text>
+
+  <!-- Start node -->
+  <rect x="355" y="72" width="270" height="48" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="490" y="94" text-anchor="middle" class="box-title">Open Launcher Web GUI</text>
+  <text x="490" y="110" text-anchor="middle" class="box-sub">Check ~/.config/opencode-ollama/config</text>
+
+  <!-- Lane titles right-aligned ABOVE boxes so branch lines at x=170 and x=655 never cross text -->
+  <text x="468" y="170" text-anchor="end" class="lane-title">USE CASE 1 · FIRST-TIME (NO SAVED CONFIG)</text>
+  <rect x="28" y="178" width="444" height="390" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+
+  <text x="948" y="170" text-anchor="end" class="lane-title" fill="#0f766e">USE CASE 2 · RETURNING (CONFIG EXISTS)</text>
+  <rect x="508" y="178" width="444" height="390" rx="12" fill="#f0fdf4" stroke="#bbf7d0" stroke-dasharray="5,4"/>
+
+  <!-- Branch arrows from Start (clean orthogonal paths, labels above line) -->
+  <path d="M 415 120 L 415 144 L 170 144 L 170 202" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="292" y="138" text-anchor="middle" class="label">no config found</text>
+
+  <path d="M 565 120 L 565 144 L 655 144 L 655 202" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-ok)"/>
+  <text x="615" y="138" text-anchor="middle" class="label-ok">config exists</text>
+
+  <!-- LEFT LANE: Step 1 -->
+  <rect x="50" y="204" width="240" height="64" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="170" y="227" text-anchor="middle" class="box-title">1. Ollama URL</text>
+  <text x="170" y="244" text-anchor="middle" class="box-sub">Enter URL (e.g. :11434) &amp; click Query</text>
+  <text x="170" y="259" text-anchor="middle" class="box-sub">Checks GET /api/version</text>
+
+  <!-- LEFT LANE: Error box -->
+  <rect x="330" y="208" width="126" height="56" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="393" y="231" text-anchor="middle" class="box-title" fill="#991b1b">Unreachable</text>
+  <text x="393" y="248" text-anchor="middle" class="box-sub">Show error + Retry</text>
+
+  <!-- Arrow Step 1 -> Error and Retry back -->
+  <path d="M 290 226 L 328 226" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow-err)"/>
+  <text x="309" y="220" text-anchor="middle" class="label-err">fail</text>
+  <path d="M 330 248 L 292 248" fill="none" stroke="#475569" stroke-width="1.4" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  <text x="311" y="261" text-anchor="middle" class="box-sub">retry</text>
+
+  <!-- Arrow Step 1 -> Step 2 -->
+  <path d="M 170 268 L 170 308" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-ok)"/>
+  <text x="180" y="292" class="label-ok">connected · query /api/tags &amp; /api/show</text>
+
+  <!-- LEFT LANE: Step 2 -->
+  <rect x="50" y="310" width="240" height="64" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="170" y="333" text-anchor="middle" class="box-title">2. Select Model</text>
+  <text x="170" y="350" text-anchor="middle" class="box-sub">Tools-capable list (thinking / vision chips)</text>
+  <text x="170" y="365" text-anchor="middle" class="box-sub">Non-tools models folded into count</text>
+
+  <!-- Arrow Step 2 -> Step 3 -->
+  <path d="M 170 374 L 170 414" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="180" y="398" class="label">model picked · read trained max ctx</text>
+
+  <!-- LEFT LANE: Step 3 -->
+  <rect x="50" y="416" width="240" height="74" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+  <text x="170" y="439" text-anchor="middle" class="box-title">3. Context Length</text>
+  <text x="170" y="456" text-anchor="middle" class="box-sub">64k / 128k / 192k / 256k / Custom</text>
+  <text x="170" y="471" text-anchor="middle" class="box-sub">(capped &lt;= model trained max)</text>
+  <text x="170" y="484" text-anchor="middle" class="box-sub">Click [Save &amp; Launch]</text>
+
+  <!-- RIGHT LANE: Auto-check -->
+  <rect x="530" y="204" width="250" height="64" rx="8" fill="#ffffff" stroke="#0f766e" stroke-width="1.6"/>
+  <text x="655" y="227" text-anchor="middle" class="box-title">Auto-Check Saved Setup</text>
+  <text x="655" y="244" text-anchor="middle" class="box-sub">Verify URL, saved model, and -Nk copy</text>
+  <text x="655" y="259" text-anchor="middle" class="box-sub">Load saved load.conf profile</text>
+
+  <!-- RIGHT LANE: Error banner box -->
+  <rect x="812" y="206" width="124" height="60" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="874" y="228" text-anchor="middle" class="box-title" fill="#991b1b">Error Banner</text>
+  <text x="874" y="244" text-anchor="middle" class="box-sub">URL / model issue</text>
+  <text x="874" y="258" text-anchor="middle" class="box-sub">+ [Edit URL / Retry]</text>
+
+  <!-- Arrow Auto-check -> Error Banner -->
+  <path d="M 780 236 L 810 236" fill="none" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow-err)"/>
+  <text x="795" y="229" text-anchor="middle" class="label-err">fail</text>
+
+  <!-- Arrow Auto-check -> Returning Card -->
+  <path d="M 655 268 L 655 330" fill="none" stroke="#0f766e" stroke-width="1.8" marker-end="url(#arrow-ok)"/>
+  <text x="665" y="303" class="label-ok">healthy (status folded)</text>
+
+  <!-- RIGHT LANE: Returning Card -->
+  <rect x="530" y="332" width="320" height="114" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+  <text x="690" y="356" text-anchor="middle" class="box-title">Returning Launch Card (1-Click)</text>
+  <text x="690" y="376" text-anchor="middle" class="box-sub">• Header URL status chip (click to edit)</text>
+  <text x="690" y="393" text-anchor="middle" class="box-sub">• Quick model &amp; 64k–256k switchers + copy tag</text>
+  <text x="690" y="410" text-anchor="middle" class="box-sub">• Folded Profile pill (click to open drawer)</text>
+  <text x="690" y="428" text-anchor="middle" class="box-sub">• Primary CTA: [Launch OpenCode]</text>
+
+  <!-- Merge arrows to Shared Launch (continuous lines, labels cleanly above) -->
+  <path d="M 170 490 L 170 544 L 430 544 L 430 596" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+  <text x="300" y="537" text-anchor="middle" class="label">save config + launch</text>
+
+  <path d="M 690 446 L 690 544 L 550 544 L 550 596" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-ok)"/>
+  <text x="620" y="537" text-anchor="middle" class="label-ok">1-click launch</text>
+
+  <!-- Shared Launch stage -->
+  <rect x="265" y="598" width="450" height="68" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
+  <text x="490" y="622" text-anchor="middle" class="box-title">Prepare Model Copy &amp; Start OpenCode</text>
+  <text x="490" y="639" text-anchor="middle" class="box-sub">1. Ensure &lt;model&gt;-&lt;N&gt;k copy via /api/create (shows progress if creating)</text>
+  <text x="490" y="655" text-anchor="middle" class="box-sub">2. Start opencode serve at ~ with OPENCODE_CONFIG_CONTENT + OPENCODE_* env</text>
+
+  <!-- Arrow to OpenCode Web UI -->
+  <path d="M 490 666 L 490 704" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-ok)"/>
+  <text x="502" y="690" class="label-ok">ready · open / redirect</text>
+
+  <!-- Final OpenCode Web UI -->
+  <rect x="305" y="706" width="370" height="52" rx="10" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="490" y="729" text-anchor="middle" class="box-title" fill="#065f46">OpenCode Web UI Active</text>
+  <text x="490" y="746" text-anchor="middle" class="box-sub">Launcher keeps status, [Open UI], [Restart], and [Stop]</text>
+</svg>

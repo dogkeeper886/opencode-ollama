@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>opencode-ollama</title>
+  <link rel="stylesheet" href="/tokens.css" />
+  <link rel="stylesheet" href="/app.css" />
+</head>
+<body>
+  <main class="shell">
+    <!-- ==================== LAUNCH VIEW (PATTERN 1) ==================== -->
+    <section id="launch-view" class="card" aria-label="OpenCode Ollama Launcher">
+      <header class="card-header">
+        <div class="brand">
+          <h1 class="brand-title">opencode-ollama</h1>
+        </div>
+        <div class="header-actions">
+          <button id="url-chip" type="button" class="status-chip hidden" title="Edit Ollama URL">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="url-chip-label" class="mono"></span>
+          </button>
+          <button id="theme-btn" type="button" class="btn btn-sm" title="Toggle theme">Theme</button>
+          <button id="diag-btn" type="button" class="btn btn-sm">Diagnostics</button>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <!-- Top-of-glance Error Banner (State 7) -->
+        <div id="error-banner" class="banner banner-err hidden" role="alert">
+          <div>
+            <div id="error-title" class="banner-title"></div>
+            <div id="error-sub" class="banner-sub"></div>
+          </div>
+          <div class="banner-actions">
+            <button id="error-edit-url" type="button" class="btn btn-sm hidden">Edit URL</button>
+            <button id="error-retry" type="button" class="btn btn-sm btn-danger">Retry</button>
+          </div>
+        </div>
+
+        <!-- Active Runtime Banner (when OpenCode Web UI is running) -->
+        <div id="running-banner" class="banner banner-ok hidden">
+          <div>
+            <div id="running-title" class="banner-title">OpenCode Web UI running</div>
+            <div id="running-sub" class="banner-sub mono"></div>
+          </div>
+          <div class="banner-actions">
+            <a id="open-ui-link" class="btn btn-sm btn-primary" target="_blank" rel="noopener">Open UI</a>
+            <button id="restart-btn" type="button" class="btn btn-sm">Restart</button>
+            <button id="stop-btn" type="button" class="btn btn-sm btn-danger">Stop</button>
+          </div>
+        </div>
+
+        <!-- FIRST-TIME STEP 1: Ollama URL (shown when no config exists) -->
+        <div id="first-time-url" class="group hidden">
+          <div class="group-head">
+            <label for="url-input" class="label">1. Ollama Server</label>
+            <span id="first-time-status" class="hint"></span>
+          </div>
+          <div class="row">
+            <input id="url-input" type="url" class="input mono" placeholder="http://localhost:11434" />
+            <button id="query-btn" type="button" class="btn btn-primary">Query</button>
+          </div>
+        </div>
+
+        <!-- Empty State: connected but 0 tools-capable models (State 6) -->
+        <div id="empty-models" class="banner banner-empty hidden">
+          <div>
+            <div id="empty-models-title" class="banner-title">No tools-capable models found</div>
+            <div class="banner-sub mono">Pull one on your Ollama server, e.g.: ollama pull qwen4:35b-a3b-q4_K_M</div>
+          </div>
+          <button id="empty-refresh-btn" type="button" class="btn btn-sm">Re-query</button>
+        </div>
+
+        <!-- CONFIGURED / UNLOCKED STEPS: Model, Context Length, Profile -->
+        <div id="launch-controls" class="hidden" style="display:flex;flex-direction:column;gap:var(--space-4);">
+          <!-- Model -->
+          <div class="group">
+            <div class="group-head">
+              <label id="model-label" for="model-select" class="label">Model</label>
+              <span id="non-tools-hint" class="hint"></span>
+            </div>
+            <div class="row">
+              <select id="model-select" class="select mono"></select>
+              <button id="model-info-btn" type="button" class="btn btn-icon" title="Model details (/api/show)">i</button>
+            </div>
+            <div id="model-caps" class="chips"></div>
+          </div>
+
+          <!-- Context Length (64k - 256k + Custom) -->
+          <div class="group">
+            <div class="group-head">
+              <span id="ctx-label" class="label">Context Length</span>
+              <span id="copy-status" class="chip hidden"></span>
+            </div>
+            <div id="preset-grid" class="preset-grid" role="group" aria-label="Context length presets">
+              <button type="button" class="preset" data-ctx="64k">64k</button>
+              <button type="button" class="preset" data-ctx="128k">128k</button>
+              <button type="button" class="preset" data-ctx="192k">192k</button>
+              <button type="button" class="preset" data-ctx="256k">256k</button>
+              <button type="button" class="preset" data-ctx="custom">Custom</button>
+            </div>
+            <div id="custom-ctx-row" class="row hidden">
+              <input id="custom-ctx-input" type="text" class="input mono" placeholder="e.g. 96k or 131072" />
+            </div>
+            <div id="ctx-hint" class="hint"></div>
+          </div>
+
+          <!-- Folded Session Profile Pill -->
+          <div class="group">
+            <button id="profile-pill" type="button" class="profile-pill">
+              <div>
+                <div id="profile-summary">Profile: Lean local</div>
+                <div id="profile-sub" class="profile-pill-meta"></div>
+              </div>
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+
+          <!-- Primary Action Row -->
+          <div class="footer-bar">
+            <button id="advanced-btn" type="button" class="btn btn-sm">Advanced</button>
+            <button id="launch-btn" type="button" class="btn btn-primary">Launch OpenCode</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ALTERNATE VIEW: DIAGNOSTICS ==================== -->
+    <section id="diag-view" class="card hidden" aria-label="Diagnostics and Drift Probe">
+      <header class="card-header">
+        <h2 class="brand-title">Diagnostics &amp; Drift Probe</h2>
+        <div class="header-actions">
+          <button id="diag-back-btn" type="button" class="btn btn-sm">Back to Launcher</button>
+        </div>
+      </header>
+      <div class="card-body">
+        <div class="group">
+          <div class="group-head">
+            <span class="label">OpenCode Drift Probe (make probe)</span>
+            <button id="probe-btn" type="button" class="btn btn-sm btn-primary">Run Probe</button>
+          </div>
+          <pre id="probe-output" class="code-block">Click "Run Probe" to verify OPENCODE_CONFIG_CONTENT schema and built-in skills/tools against your installed OpenCode binary.</pre>
+        </div>
+
+        <div class="group">
+          <span class="label">Exported OPENCODE_* Environment</span>
+          <pre id="diag-env" class="code-block"></pre>
+        </div>
+
+        <div class="group">
+          <span class="label">Generated OPENCODE_CONFIG_CONTENT</span>
+          <pre id="diag-json" class="code-block"></pre>
+        </div>
+
+        <div class="group">
+          <div class="group-head">
+            <span class="label">OpenCode Server Log</span>
+            <button id="logs-refresh-btn" type="button" class="btn btn-sm">Refresh</button>
+          </div>
+          <pre id="diag-logs" class="code-block">(no logs yet)</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== SINGLE SLIDE-OVER DETAIL DRAWER ==================== -->
+  <div id="scrim" class="scrim hidden"></div>
+  <aside id="drawer" class="drawer hidden" aria-modal="true" role="dialog" aria-labelledby="drawer-title">
+    <header class="drawer-header">
+      <h2 id="drawer-title" class="drawer-title"></h2>
+      <button id="drawer-close" type="button" class="btn btn-sm">Close</button>
+    </header>
+    <div id="drawer-body" class="drawer-body"></div>
+    <footer id="drawer-footer" class="drawer-footer"></footer>
+  </aside>
+
+  <script src="/app.js"></script>
+</body>
+</html>

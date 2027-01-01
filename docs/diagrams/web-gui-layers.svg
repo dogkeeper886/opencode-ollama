@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 550" width="980" height="550">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      text { font-family: "Liberation Sans", "DejaVu Sans", Arial, sans-serif; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #64748b; }
+      .layer-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; }
+      .box-title { font-size: 14px; font-weight: 700; fill: #0f172a; }
+      .item { font-size: 11.5px; fill: #334155; }
+      .item-muted { font-size: 11px; fill: #64748b; }
+      .action { font-size: 11px; font-weight: 600; fill: #1d4ed8; }
+    </style>
+  </defs>
+
+  <rect width="980" height="550" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="32" y="36" class="title">Information Layers: Glance to Detail (No Repeated Facts)</text>
+  <text x="32" y="55" class="subtitle">Healthy routine details fold into indicators at Glance; deeper facts open only on demand</text>
+
+  <!-- GLANCE LAYER (top wide box) -->
+  <rect x="32" y="78" width="916" height="176" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="48" y="92" width="118" height="22" rx="11" fill="#2563eb"/>
+  <text x="107" y="107" text-anchor="middle" class="layer-tag" fill="#ffffff">1 · GLANCE</text>
+  <text x="180" y="107" class="item-muted">Always visible — surfaces problems &amp; next action first</text>
+
+  <!-- Glance internal sub-cards (5 distinct facts, zero duplication) -->
+  <rect x="48" y="124" width="166" height="114" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="60" y="144" class="box-title">Connection</text>
+  <text x="60" y="164" class="item">• Status dot &amp; version</text>
+  <text x="60" y="182" class="item">• URL chip (or input</text>
+  <text x="68" y="197" class="item">on first run)</text>
+  <text x="60" y="218" class="item-muted">Red banner if down</text>
+
+  <rect x="226" y="124" width="166" height="114" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="238" y="144" class="box-title">Model</text>
+  <text x="238" y="164" class="item">• Active model name</text>
+  <text x="238" y="182" class="item">• Capability chips</text>
+  <text x="246" y="197" class="item">(thinking, vision)</text>
+  <text x="238" y="218" class="item-muted">Picker trigger</text>
+
+  <rect x="404" y="124" width="174" height="114" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="416" y="144" class="box-title">Context Length</text>
+  <text x="416" y="164" class="item">• 64k / 128k / 192k</text>
+  <text x="424" y="179" class="item">256k / Custom</text>
+  <text x="416" y="198" class="item">• Copy status tag</text>
+  <text x="416" y="218" class="item-muted">ready vs will create</text>
+
+  <rect x="590" y="124" width="166" height="114" rx="8" fill="#ffffff" stroke="#bfdbfe"/>
+  <text x="602" y="144" class="box-title">Session Profile</text>
+  <text x="602" y="164" class="item">• Folded summary pill</text>
+  <text x="602" y="184" class="item-muted">"Lean local ·</text>
+  <text x="608" y="199" class="item-muted">8 tools · 0 cloud"</text>
+  <text x="602" y="220" class="item-muted">Click to customize</text>
+
+  <rect x="768" y="124" width="164" height="114" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+  <text x="780" y="144" class="box-title" fill="#065f46">Launch Action</text>
+  <text x="780" y="166" class="item">• [Launch OpenCode]</text>
+  <text x="780" y="186" class="item">• Copy / start progress</text>
+  <text x="780" y="206" class="item">• [Open UI] [Restart]</text>
+  <text x="788" y="221" class="item">[Stop] when active</text>
+
+  <!-- Continuous arrows down from Glance (labels neatly positioned without cutting lines) -->
+  <path d="M 309 254 L 309 292 L 175 292 L 175 326" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="242" y="284" text-anchor="middle" class="action">click model selector</text>
+
+  <path d="M 490 254 L 490 326" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="502" y="288" class="action">click Profile / Info /</text>
+  <text x="502" y="303" class="action">URL / Advanced</text>
+
+  <path d="M 850 254 L 850 292 L 805 292 L 805 326" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="802" y="284" text-anchor="end" class="action">click Diagnostics</text>
+
+  <!-- PREVIEW LAYER -->
+  <rect x="32" y="328" width="286" height="196" rx="12" fill="#f8fafc" stroke="#64748b" stroke-width="1.6"/>
+  <rect x="48" y="344" width="110" height="22" rx="11" fill="#475569"/>
+  <text x="103" y="359" text-anchor="middle" class="layer-tag" fill="#ffffff">2 · PREVIEW</text>
+  <text x="48" y="388" class="box-title">Model Picker List</text>
+  <text x="48" y="410" class="item">• Tools-capable models from /api/tags</text>
+  <text x="48" y="430" class="item">• Existing -64k copies grouped with</text>
+  <text x="56" y="446" class="item">their base model (no duplicate noise)</text>
+  <text x="48" y="468" class="item">• Incompatible models folded into</text>
+  <text x="56" y="484" class="item">collapsed count ("+ 3 without tools")</text>
+  <text x="48" y="508" class="item-muted">Closes on selection</text>
+
+  <!-- DETAIL LAYER -->
+  <rect x="342" y="328" width="296" height="196" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+  <rect x="358" y="344" width="142" height="22" rx="11" fill="#d97706"/>
+  <text x="429" y="359" text-anchor="middle" class="layer-tag" fill="#ffffff">3 · DETAIL DRAWER</text>
+  <text x="358" y="388" class="box-title">Single Slide-Over Drawer</text>
+  <text x="358" y="410" class="item">• load.conf switches: tool.*, agent.*,</text>
+  <text x="366" y="426" class="item">skill.*, feature.* + Reset defaults</text>
+  <text x="358" y="448" class="item">• Raw /api/show metadata (quant, family,</text>
+  <text x="366" y="464" class="item">size, trained max context)</text>
+  <text x="358" y="486" class="item">• Edit Ollama URL &amp; output_tokens</text>
+  <text x="358" y="508" class="item-muted">One drawer at a time — saves to config</text>
+
+  <!-- ALTERNATE VIEW LAYER -->
+  <rect x="662" y="328" width="286" height="196" rx="12" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <rect x="678" y="344" width="166" height="22" rx="11" fill="#7c3aed"/>
+  <text x="761" y="359" text-anchor="middle" class="layer-tag" fill="#ffffff">4 · ALTERNATE VIEW</text>
+  <text x="678" y="388" class="box-title">Diagnostics &amp; Drift Probe</text>
+  <text x="678" y="410" class="item">• Generated OPENCODE_CONFIG_CONTENT</text>
+  <text x="678" y="430" class="item">• Exported OPENCODE_* env variables</text>
+  <text x="678" y="450" class="item">• make probe button &amp; drift verdict</text>
+  <text x="686" y="466" class="item">(after upgrading OpenCode)</text>
+  <text x="678" y="488" class="item">• Live OpenCode server stdout/stderr log</text>
+  <text x="678" y="508" class="item-muted">Zero clutter on normal launch</text>
+</svg>

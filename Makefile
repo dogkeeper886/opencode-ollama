@@ -14,7 +14,7 @@ LINK := $(BINDIR)/opencode-ollama
 SCRIPTS := opencode-ollama.sh lib/ollama.sh lib/opencode.sh scripts/merge-conf.sh scripts/probe-opencode.sh
 
 .DEFAULT_GOAL := help
-.PHONY: help install uninstall config check probe
+.PHONY: help install uninstall config check probe gui
 
 help: ## Show this help
 	@echo "Usage: make <target>"
@@ -45,10 +45,14 @@ config: ## Create config and load.conf in CONFIG_DIR, or update them and keep yo
 	@./scripts/merge-conf.sh config.example.conf "$(CONFIG)"
 	@./scripts/merge-conf.sh load.conf "$(CONFIG_DIR)/load.conf"
 
-check: ## Check bash syntax across all scripts, plus shellcheck when installed
+check: ## Check bash syntax, Python syntax, and shellcheck when installed
 	@for f in $(SCRIPTS); do bash -n "$$f" || exit 1; done && echo "bash -n: ok"
+	@python3 -m py_compile web/server.py && echo "py_compile: ok"
 	@if command -v shellcheck >/dev/null; then shellcheck -x $(SCRIPTS) && echo "shellcheck: ok"; \
 	else echo "shellcheck: not installed, skipped"; fi
 
 probe: ## Validate generated OpenCode config and detect built-in skill/tool drift
 	@./scripts/probe-opencode.sh
+
+gui: ## Start the local launcher Web GUI (works even with no config yet)
+	@python3 web/server.py
