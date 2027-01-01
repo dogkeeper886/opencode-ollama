@@ -10,6 +10,7 @@ web/static/ and exposes a minimal JSON API for:
   - running scripts/probe-opencode.sh for OpenCode upgrade drift checks
 """
 import argparse
+import base64
 import collections
 import concurrent.futures
 import http.server
@@ -65,6 +66,12 @@ def derive_output_tokens(num_ctx: int, raw_override: str = "") -> int:
     if raw_override and raw_override.strip():
         return parse_token_count(raw_override)
     return max(1, min(16384, num_ctx // 4))
+
+
+def encode_opencode_dir(path: str) -> str:
+    """Match OpenCode's base64Encode(dir): URL-safe base64 without '=' padding."""
+    real = os.path.realpath(os.path.expanduser(path))
+    return base64.urlsafe_b64encode(real.encode("utf-8")).decode("ascii").rstrip("=")
 
 
 def copy_model_name(model: str, num_ctx: int, base_num_ctx=None) -> str:
@@ -544,8 +551,9 @@ class RuntimeManager:
             if not ready:
                 raise RuntimeError("timed out waiting for opencode web server to listen")
 
+            slug = encode_opencode_dir(workspace)
             with self.lock:
-                self.opencode_url = f"http://{target_host}:{port}"
+                self.opencode_url = f"http://{target_host}:{port}/{slug}/session"
                 self.phase = "running"
                 self.error = ""
         except Exception as exc:
