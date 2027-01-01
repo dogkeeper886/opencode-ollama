@@ -10,6 +10,24 @@
     - load.conf
     - scripts/merge-conf.sh
     - scripts/probe-opencode.sh
+    - web/server.py
+    - web/static/index.html
+    - web/static/tokens.css
+    - web/static/app.css
+    - web/static/app.js
+- path: docs/web-gui-flow.md
+  - purpose: describe the launcher web GUI flow, information layers, and Pattern 1 layout
+  - stale when: web GUI is removed
+  - drifts when these change:
+    - web/server.py
+    - web/static/index.html
+    - web/static/app.js
+- path: docs/web-gui-style.md
+  - purpose: define the OKLCH color ladder, typography, spacing, optical balance, and component states for the web GUI
+  - stale when: web GUI is removed
+  - drifts when these change:
+    - web/static/tokens.css
+    - web/static/app.css
 - path: config.example.conf
   - purpose: template make config copies to ~/.config/opencode-ollama/config
   - stale when: opencode-ollama.sh stops reading a config file

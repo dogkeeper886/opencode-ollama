@@ -1,0 +1,13 @@
+# opencode-ollama Web GUI Visual System
+
+## 1. Color Ladder, Typography, and Spacing Tokens
+
+The launcher web GUI uses zero-dependency CSS custom properties in OKLCH so both Dark and Light modes preserve clear surface depth and WCAG AA contrast without a frontend framework. A single three-step neutral surface ladder makes higher surfaces lighter in both themes: the page backdrop (`--surface-base`) sits lowest, the launch card and slide-over drawer (`--surface-card`) sit above it, and interactive controls (`--surface-raised`) sit highest. Primary and muted text avoid pure black and pure white while staying at or above 4.5:1 contrast against `--surface-card` in both modes. One cool Teal brand hue (`175°`) marks the primary CTA, selected context preset, and keyboard focus ring, while semantic status tones (`ok` at `148°`, `warn` at `75°`, `err` at `25°`) keep chroma low on surfaces and high contrast on labels. Typography anchors on a comfortable-compact `14px` base (`1rem`) with three visual-priority steps (`--text-xs`, `--text-base`, `--text-lg`) plus system monospace for URLs, model tags, and JSON, paired with four `0.25rem`-grid spacing tokens (`--space-1`, `--space-2`, `--space-4`, `--space-6`).
+
+![Dark and light OKLCH surface ladder, semantic colors, typography scale, and spacing tokens](diagrams/png/web-gui-style-tokens.png)
+
+## 2. Elevation, Optical Balance, and Explicit Component States
+
+Every surface and interactive control follows consistent optical geometry and explicit state styling so users scan grouping and availability immediately without heavy borders. Elevated surfaces combine a subtle hairline border, a 1px top inner highlight, and layered short and long shadows rather than dense box outlines. Grouping obeys a strict spacing hierarchy where inner label-to-input gaps (`0.5rem`) stay smaller than outer group gaps (`1rem`), which stay smaller than container padding (`1.5rem`). Horizontal text controls use two to three times wider horizontal than vertical padding (`0.5rem 1rem` on buttons and inputs, `0.25rem 0.625rem` on chips), nested radii match padding (`16px` card over `8px` controls), context presets share equal widths in a 5-column grid (`min-height: 2.25rem`), and drawer toggle rows share uniform height. All seven interactive and data states—active/selected, hover, `:focus-visible` keyboard focus, disabled (such as presets above a model's trained context cap), loading with inline spinner and phase text, empty first-time guidance, and top-of-glance error banner with recovery action—are styled explicitly across both themes with WCAG AA contrast verified.
+
+![Optical balance geometry, surface elevation recipe, and all seven interactive and data states](diagrams/png/web-gui-style-states.png)

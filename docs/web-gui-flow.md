@@ -1,0 +1,19 @@
+# opencode-ollama Web GUI Flow Design
+
+## 1. End-to-End Launch Flow (First-Time vs. Returning)
+
+The launcher web GUI acts as a clean front door to `opencode web`, supporting both a fresh machine with no saved configuration and daily returning sessions without repeating setup steps. When the browser opens the launcher, the backend checks `~/.config/opencode-ollama/config`. On a first-time launch with no saved config, the view guides the user linearly: enter an Ollama server URL and query it, pick a tools-capable model discovered from `/api/tags` and `/api/show`, choose a context length between `64k` and `256k` (capped to the model's trained limit) plus an optional workspace folder, and click Save & Launch. On a returning launch where config exists, the launcher auto-verifies the saved server, model, and `-<N>k` copy state so the user lands directly on a single-screen launch card with quick overrides and one primary Launch OpenCode action. In both paths, launching creates or reuses the `<model>-<N>k` copy via `/api/create`, starts `opencode web` with `OPENCODE_CONFIG_CONTENT` and `OPENCODE_*` environment flags, and hands the user into OpenCode's Web UI while keeping Stop and Restart controls available.
+
+![End-to-end launch flow for first-time and returning users](diagrams/png/web-gui-launch-flow.png)
+
+## 2. Information Layers (Glance to Detail)
+
+Because human attention is limited, every fact and user action lives in exactly one layer so healthy defaults never compete with problems or the next action. The Glance layer shows only what is needed to decide and launch: a single Ollama connection status indicator (or an error banner with Retry when unreachable), the active model with compact capability badges (`thinking`, `vision`), context-length presets (`64k`, `128k`, `192k`, `256k`, Custom) with a subtle `copy ready` or `will create` tag, a folded Session Profile pill summarizing `load.conf` (`Lean local · 8 tools · 0 cloud`), the target workspace path, and the primary Launch OpenCode button. Opening the model selector reveals the Preview layer with all tools-capable models and folds incompatible models into a collapsed count. Clicking Edit URL, Model Info, Advanced, or the Profile pill opens one right-hand Detail Drawer containing raw `/api/show` metadata, `output_tokens` overrides, URL editing, and individual `tool.*`, `agent.*`, `skill.*`, and `feature.*` toggles. Debugging facts—generated `OPENCODE_CONFIG_CONTENT` JSON, exported `OPENCODE_*` variables, `make probe` drift checks, and OpenCode logs—move to an Alternate View (`Diagnostics`).
+
+![Information layers from glance to preview, detail drawer, and diagnostics](diagrams/png/web-gui-layers.png)
+
+## 3. Adaptive Layout States (Pattern 1: Launch Card + Detail Drawer)
+
+Pattern 1 adapts one compact layout to both user states instead of forcing a multi-step wizard on returning users or an empty dashboard on first-time users. In the First-Time state, a single progressive card reveals Step 1 (Ollama URL input and Query button) first; once `/api/version` succeeds, Step 2 (Model selector with tools-capable count and folded non-tools count) and Step 3 (Context Length presets, workspace path, and Save & Launch button) unlock in sequence. In the Returning state, the URL input folds into a clickable status chip in the header, the model selector and context presets sit ready for instant changes, and the primary Launch OpenCode button sits at the bottom-right where users expect it. From the Returning card, clicking the header URL chip, the model info icon, or the Session Profile pill slides open the single right-hand Detail Drawer without leaving the launch screen, while the top-right Diagnostics button switches to the Alternate View for JSON inspection, drift probes, and logs.
+
+![Pattern 1 adaptive layout showing first-time card, returning card, and detail drawer](diagrams/png/web-gui-layouts.png)
