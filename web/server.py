@@ -10,7 +10,6 @@ web/static/ and exposes a minimal JSON API for:
   - running scripts/probe-opencode.sh for OpenCode upgrade drift checks
 """
 import argparse
-import base64
 import collections
 import concurrent.futures
 import http.server
@@ -66,12 +65,6 @@ def derive_output_tokens(num_ctx: int, raw_override: str = "") -> int:
     if raw_override and raw_override.strip():
         return parse_token_count(raw_override)
     return max(1, min(16384, num_ctx // 4))
-
-
-def encode_opencode_dir(path: str) -> str:
-    """Match OpenCode's base64Encode(dir): URL-safe base64 without '=' padding."""
-    real = os.path.realpath(os.path.expanduser(path))
-    return base64.urlsafe_b64encode(real.encode("utf-8")).decode("ascii").rstrip("=")
 
 
 def copy_model_name(model: str, num_ctx: int, base_num_ctx=None) -> str:
@@ -376,7 +369,6 @@ class RuntimeManager:
         self.model = ""
         self.copy_model = ""
         self.num_ctx = 0
-        self.workspace = ""
         self.last_params = None
         self.logs = collections.deque(maxlen=200)
 
@@ -413,7 +405,6 @@ class RuntimeManager:
                 "model": self.model,
                 "copy_model": self.copy_model,
                 "num_ctx": self.num_ctx,
-                "workspace": self.workspace,
                 "pid": self.proc.pid if alive else None,
                 "logs": list(self.logs),
             }
@@ -443,7 +434,6 @@ class RuntimeManager:
             self.error = ""
             self.logs.clear()
             self.model = params["model"]
-            self.workspace = params["workspace"]
         t = threading.Thread(target=self._launch_worker, args=(params,), daemon=True)
         t.start()
         return self.status()
@@ -454,9 +444,7 @@ class RuntimeManager:
             model = params["model"].strip()
             num_ctx = parse_token_count(params["context_length"])
             out_tokens = derive_output_tokens(num_ctx, params.get("output_tokens", ""))
-            workspace = os.path.expanduser(params.get("workspace") or str(pathlib.Path.home()))
-            if not os.path.isdir(workspace):
-                raise ValueError(f"workspace folder does not exist: {workspace}")
+            home_dir = str(pathlib.Path.home())
 
             # 1. Inspect base model capabilities & num_ctx
             show = ollama_request(url, "/api/show", {"model": model}, timeout=6.0)
@@ -515,10 +503,10 @@ class RuntimeManager:
             env["OPENCODE_CONFIG_CONTENT"] = json.dumps(cfg_obj, separators=(",", ":"))
 
             cmd = [oc_bin, "serve", "--hostname", self.bind_host, "--port", str(port)]
-            self._append_log(f"starting: {' '.join(cmd)} (cwd={workspace})")
+            self._append_log(f"starting: {' '.join(cmd)} (cwd={home_dir})")
             proc = subprocess.Popen(
                 cmd,
-                cwd=workspace,
+                cwd=home_dir,
                 env=env,
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
@@ -551,9 +539,8 @@ class RuntimeManager:
             if not ready:
                 raise RuntimeError("timed out waiting for opencode web server to listen")
 
-            slug = encode_opencode_dir(workspace)
             with self.lock:
-                self.opencode_url = f"http://{target_host}:{port}/{slug}/session"
+                self.opencode_url = f"http://{target_host}:{port}/"
                 self.phase = "running"
                 self.error = ""
         except Exception as exc:
@@ -598,7 +585,6 @@ class LauncherHandler(http.server.SimpleHTTPRequestHandler):
             user_load = read_load_conf(cdir / "load.conf")
             merged_load = merge_load_conf(defaults, user_load)
             prefs = read_gui_prefs()
-            default_ws = prefs.get("workspace") or os.getcwd()
             has_config = all(cfg.get(k) for k in ("url", "model", "context_length"))
             return self._send_json(
                 {
@@ -610,7 +596,6 @@ class LauncherHandler(http.server.SimpleHTTPRequestHandler):
                         "context_length": cfg.get("context_length", "64k"),
                         "output_tokens": cfg.get("output_tokens", ""),
                     },
-                    "workspace": default_ws,
                     "theme": prefs.get("theme", "system"),
                     "load_conf": merged_load,
                     "load_conf_defaults": defaults,
@@ -650,13 +635,8 @@ class LauncherHandler(http.server.SimpleHTTPRequestHandler):
                     write_config_file(cdir / "config", cfg)
                 if body.get("load_conf"):
                     write_load_conf_file(cdir / "load.conf", body["load_conf"])
-                prefs = {}
-                if "workspace" in body:
-                    prefs["workspace"] = body["workspace"]
                 if "theme" in body:
-                    prefs["theme"] = body["theme"]
-                if prefs:
-                    write_gui_prefs(prefs)
+                    write_gui_prefs({"theme": body["theme"]})
                 return self._send_json({"ok": True})
             except Exception as exc:
                 return self._send_json({"error": str(exc)}, status=400)
@@ -704,8 +684,6 @@ class LauncherHandler(http.server.SimpleHTTPRequestHandler):
                     )
                     if body.get("load_conf"):
                         write_load_conf_file(cdir / "load.conf", body["load_conf"])
-                    if body.get("workspace"):
-                        write_gui_prefs({"workspace": body["workspace"]})
                 state = self.runtime.launch(body)
                 return self._send_json(state)
             except Exception as exc:

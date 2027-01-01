@@ -58,10 +58,10 @@
 
   <rect x="768" y="124" width="164" height="114" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
   <text x="780" y="144" class="box-title" fill="#065f46">Launch Action</text>
-  <text x="780" y="164" class="item">• Workspace path</text>
-  <text x="780" y="182" class="item">• [Launch OpenCode]</text>
-  <text x="780" y="200" class="item">• Active progress /</text>
-  <text x="788" y="215" class="item">[Open UI] [Stop]</text>
+  <text x="780" y="166" class="item">• [Launch OpenCode]</text>
+  <text x="780" y="186" class="item">• Copy / start progress</text>
+  <text x="780" y="206" class="item">• [Open UI] [Restart]</text>
+  <text x="788" y="221" class="item">[Stop] when active</text>
 
   <!-- Continuous arrows down from Glance (labels neatly positioned without cutting lines) -->
   <path d="M 309 254 L 309 292 L 175 292 L 175 326" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>

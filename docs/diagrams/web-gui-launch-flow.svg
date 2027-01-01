@@ -84,9 +84,9 @@
 
   <!-- LEFT LANE: Step 3 -->
   <rect x="50" y="416" width="240" height="74" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
-  <text x="170" y="439" text-anchor="middle" class="box-title">3. Context Length &amp; Workspace</text>
+  <text x="170" y="439" text-anchor="middle" class="box-title">3. Context Length</text>
   <text x="170" y="456" text-anchor="middle" class="box-sub">64k / 128k / 192k / 256k / Custom</text>
-  <text x="170" y="471" text-anchor="middle" class="box-sub">(capped &lt;= model trained max) + folder</text>
+  <text x="170" y="471" text-anchor="middle" class="box-sub">(capped &lt;= model trained max)</text>
   <text x="170" y="484" text-anchor="middle" class="box-sub">Click [Save &amp; Launch]</text>
 
   <!-- RIGHT LANE: Auto-check -->
@@ -128,7 +128,7 @@
   <rect x="265" y="598" width="450" height="68" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="2"/>
   <text x="490" y="622" text-anchor="middle" class="box-title">Prepare Model Copy &amp; Start OpenCode</text>
   <text x="490" y="639" text-anchor="middle" class="box-sub">1. Ensure &lt;model&gt;-&lt;N&gt;k copy via /api/create (shows progress if creating)</text>
-  <text x="490" y="655" text-anchor="middle" class="box-sub">2. Start opencode web with OPENCODE_CONFIG_CONTENT + OPENCODE_* env</text>
+  <text x="490" y="655" text-anchor="middle" class="box-sub">2. Start opencode serve at ~ with OPENCODE_CONFIG_CONTENT + OPENCODE_* env</text>
 
   <!-- Arrow to OpenCode Web UI -->
   <path d="M 490 666 L 490 704" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#arrow-ok)"/>

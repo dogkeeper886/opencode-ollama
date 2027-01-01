@@ -65,10 +65,10 @@
   <rect x="280" y="332" width="36" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="298" y="350" text-anchor="middle" class="muted">...</text>
 
-  <!-- Workspace -->
-  <text x="44" y="384" class="sec-lbl">WORKSPACE (OPTIONAL)</text>
-  <rect x="44" y="392" width="272" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="54" y="411" class="field-txt">/home/jack/src</text>
+  <!-- Folded Profile Pill (First-Time) -->
+  <rect x="44" y="380" width="272" height="38" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="56" y="403" class="field-txt">Profile: Lean local · 8 tools · 0 cloud</text>
+  <text x="302" y="403" text-anchor="middle" class="card-hdr" fill="#b45309">›</text>
 
   <!-- Primary CTA -->
   <rect x="136" y="454" width="180" height="38" rx="8" fill="#2563eb"/>
@@ -119,25 +119,21 @@
   <rect x="646" y="264" width="46" height="28" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
   <text x="669" y="282" text-anchor="middle" class="muted">Cust</text>
 
-  <!-- Workspace -->
-  <text x="408" y="320" class="sec-lbl">WORKSPACE</text>
-  <rect x="408" y="328" width="284" height="30" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="418" y="347" class="field-txt">/home/jack/src/opencode-ollama</text>
-
   <!-- Folded Profile Pill -->
-  <rect x="408" y="376" width="284" height="38" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
-  <text x="420" y="399" class="field-txt">Profile: Lean local · 8 tools · 0 cloud</text>
-  <text x="678" y="399" text-anchor="middle" class="card-hdr" fill="#b45309">›</text>
+  <rect x="408" y="328" width="284" height="38" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="420" y="351" class="field-txt">Profile: Lean local · 8 tools · 0 cloud</text>
+  <text x="678" y="351" text-anchor="middle" class="card-hdr" fill="#b45309">›</text>
+  <text x="408" y="386" class="muted">Projects are opened &amp; switched inside OpenCode Web UI</text>
 
   <!-- Primary CTA -->
   <rect x="518" y="454" width="174" height="38" rx="8" fill="#0f766e"/>
   <text x="605" y="477" text-anchor="middle" class="btn-txt">Launch OpenCode</text>
 
   <!-- Open / Save Arrows B <-> C -->
-  <path d="M 708 395 L 758 395" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
-  <text x="733" y="386" text-anchor="middle" class="arrow-lbl">open</text>
-  <path d="M 762 422 L 714 422" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
-  <text x="737" y="437" text-anchor="middle" class="muted">save</text>
+  <path d="M 708 347 L 758 347" fill="none" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="733" y="338" text-anchor="middle" class="arrow-lbl">open</text>
+  <path d="M 762 374 L 714 374" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3,2" marker-end="url(#arrow)"/>
+  <text x="737" y="389" text-anchor="middle" class="muted">save</text>
 
   <!-- ==================== PANEL 3: DETAIL DRAWER ==================== -->
   <text x="764" y="84" class="sec-lbl" fill="#b45309">ON-DEMAND DETAIL DRAWER</text>

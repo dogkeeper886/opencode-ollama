@@ -11,7 +11,6 @@
   const S = {
     hasConfig: false,
     config: { url: "http://localhost:11434", model: "", context_length: "64k", output_tokens: "" },
-    workspace: "",
     theme: "system",
     loadConf: [],
     loadConfDefaults: [],
@@ -245,7 +244,6 @@
   }
 
   function renderAll() {
-    $("workspace-input").value = S.workspace;
     renderProfilePill();
     if (S.ollama) renderModelControls();
     renderStatusAndBanners();
@@ -459,7 +457,6 @@
   }
 
   async function doLaunch() {
-    S.workspace = $("workspace-input").value.trim();
     S.autoOpenedUrl = "";
     try {
       S.runtime = await api("/api/launch", {
@@ -467,7 +464,6 @@
         model: S.config.model,
         context_length: S.config.context_length,
         output_tokens: S.config.output_tokens,
-        workspace: S.workspace,
         load_conf: loadConfMap(),
         save: true,
       });
@@ -580,7 +576,6 @@
         context_length: st.config.context_length || "64k",
         output_tokens: st.config.output_tokens || "",
       };
-      S.workspace = st.workspace || "";
       S.loadConf = st.load_conf || [];
       S.loadConfDefaults = st.load_conf_defaults || [];
       S.runtime = st.runtime || S.runtime;

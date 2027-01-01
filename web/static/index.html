@@ -72,7 +72,7 @@
           <button id="empty-refresh-btn" type="button" class="btn btn-sm">Re-query</button>
         </div>
 
-        <!-- CONFIGURED / UNLOCKED STEPS: Model, Context Length, Workspace, Profile -->
+        <!-- CONFIGURED / UNLOCKED STEPS: Model, Context Length, Profile -->
         <div id="launch-controls" class="hidden" style="display:flex;flex-direction:column;gap:var(--space-4);">
           <!-- Model -->
           <div class="group">
@@ -104,12 +104,6 @@
               <input id="custom-ctx-input" type="text" class="input mono" placeholder="e.g. 96k or 131072" />
             </div>
             <div id="ctx-hint" class="hint"></div>
-          </div>
-
-          <!-- Workspace -->
-          <div class="group">
-            <label for="workspace-input" class="label">Workspace</label>
-            <input id="workspace-input" type="text" class="input mono" placeholder="/home/user/src" />
           </div>
 
           <!-- Folded Session Profile Pill -->
